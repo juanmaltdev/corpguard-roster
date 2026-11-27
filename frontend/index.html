@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CorpGuard Enterprise - Gestión Operativa de Turnos</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Oswald:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial,
+          sans-serif;
+        background-color: #ffffff;
+        color: #111827;
+        margin: 0;
+        padding: 0;
+      }
+
+      .container {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        background-color: #ffffff;
+        padding: 40px 5%;
+        box-sizing: border-box;
+        border-top: 8px solid #dc2626;
+      }
+
+      .top-header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 40px;
+        border-bottom: 3px solid #e5e7eb;
+        padding-bottom: 20px;
+      }
+      .title-container {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .logo-corner {
+        height: 80px;
+        width: 80px;
+        margin-left: 20px;
+        flex-shrink: 0;
+      }
+
+      .titulo-marketing {
+        font-family: "Montserrat", sans-serif;
+        font-size: 3.5em;
+        font-weight: 900;
+        color: #111827;
+        margin: 0 0 5px 0;
+        min-height: 1.2em;
+        border-right: 4px solid #111827;
+        padding-right: 8px;
+        width: fit-content;
+      }
+      .cursor-blink {
+        animation: blink 0.8s infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          border-color: transparent;
+        }
+        50% {
+          border-color: #111827;
+        }
+      }
+
+      h2.section-title {
+        font-family: "Oswald", sans-serif;
+        font-size: 2.2em;
+        font-weight: 700;
+        color: #dc2626;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin: 0;
+        text-align: left;
+      }
+      h2.separador-seccion {
+        font-family: "Oswald", sans-serif;
+        font-size: 2em;
+        font-weight: 700;
+        color: #dc2626;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-top: 60px;
+        border-bottom: 3px solid #e5e7eb;
+        padding-bottom: 15px;
+        text-align: left;
+      }
+      h3 {
+        font-size: 1.2em;
+        color: #374151;
+        border-bottom: none;
+        font-weight: bold;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+      label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: bold;
+        font-size: 1.3em;
+        color: #374151;
+      }
+      select,
+      input {
+        width: 100%;
+        padding: 16px;
+        border-radius: 6px;
+        border: 2px solid #d1d5db;
+        background-color: #f9fafb;
+        color: #111827;
+        font-size: 1.2em;
+        font-weight: 500;
+        box-sizing: border-box;
+        cursor: pointer;
+      }
+      select:focus,
+      input:focus {
+        outline: none;
+        border-color: #dc2626;
+        background-color: #ffffff;
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+      }
+      button {
+        background-color: #dc2626;
+        color: #ffffff;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 1.4em;
+        padding: 20px;
+        width: 100%;
+        border-radius: 6px;
+        margin-top: 20px;
+        transition: background 0.2s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      button:hover:not(:disabled) {
+        background-color: #b91c1c;
+      }
+      button:disabled {
+        background-color: #9ca3af;
+        cursor: not-allowed;
+      }
+      .btn-secundario {
+        background-color: #374151;
+        margin-top: 10px;
+      }
+      .btn-secundario:hover:not(:disabled) {
+        background-color: #1f2937;
+      }
+      .btn-peligro {
+        background-color: #991b1b;
+      }
+      .btn-peligro:hover:not(:disabled) {
+        background-color: #7f1d1d;
+      }
+
+      .status {
+        margin-top: 20px;
+        padding: 20px;
+        border-radius: 6px;
+        display: none;
+        font-size: 1.3em;
+        text-align: center;
+        font-weight: bold;
+      }
+      .success {
+        background-color: #dcfce7;
+        color: #166534;
+        border: 2px solid #22c55e;
+      }
+      .error {
+        background-color: #fee2e2;
+        color: #991b1b;
+        border: 2px solid #ef4444;
+      }
+      .reporte-box {
+        margin-top: 20px;
+        padding: 20px;
+        border: 2px solid #e5e7eb;
+        border-radius: 6px;
+        background-color: #f9fafb;
+        display: none;
+      }
+      .total-horas {
+        font-size: 1.8em;
+        font-weight: bold;
+        margin-bottom: 20px;
+        padding: 15px;
+        border-left: 6px solid #dc2626;
+        background-color: #ffffff;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #ffffff;
+      }
+      th,
+      td {
+        padding: 15px;
+        border: 1px solid #d1d5db;
+        text-align: left;
+        font-size: 1.1em;
+      }
+      th {
+        background-color: #f3f4f6;
+        color: #374151;
+        font-weight: bold;
+      }
+      .admin-box {
+        padding: 25px;
+        border: 2px solid #e5e7eb;
+        border-radius: 6px;
+        background-color: #f9fafb;
+        margin-bottom: 20px;
+      }
+
+      .footer-corporativo {
+        text-align: center;
+        margin-top: 80px;
+        padding-top: 40px;
+        border-top: 1px solid #e5e7eb;
+      }
+      .footer-corporativo p {
+        color: #6b7280;
+        font-size: 1em;
+        font-weight: bold;
+        margin: 0;
+        font-family: "Oswald", sans-serif;
+        letter-spacing: 1px;
+      }
+
+      .pantalla-completa {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ffffff;
+        z-index: 9999;
+        overflow: hidden;
+        padding: 20px 30px;
+        flex-direction: column;
+      }
+      .cabecera-planilla {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 5px solid #dc2626;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+        background-color: #ffffff;
+        flex-shrink: 0;
+      }
+      .cabecera-titulos h1 {
+        font-family: "Oswald", sans-serif;
+        font-size: 2.5em;
+        margin: 0 0 5px 0;
+        border: none;
+        color: #111827;
+        text-transform: uppercase;
+      }
+      .btn-volver {
+        background-color: #dc2626;
+        width: auto;
+        margin: 0;
+        padding: 12px 25px;
+        font-size: 1.1em;
+      }
+      .right-header-group {
+        display: flex;
+        align-items: center;
+      }
+
+      .planilla-container {
+        width: 100%;
+        flex-grow: 1;
+        overflow-x: auto;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        border: 2px solid #d1d5db;
+      }
+      .planilla-table {
+        table-layout: fixed;
+        width: max-content;
+        min-width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 11px;
+        background-color: #ffffff;
+      }
+      .planilla-table th,
+      .planilla-table td {
+        width: 75px;
+        padding: 6px 4px;
+        border-right: 1px solid #d1d5db;
+        border-bottom: 1px solid #d1d5db;
+        text-align: center;
+        background-color: #ffffff;
+        word-wrap: break-word;
+        overflow: hidden;
+      }
+      .planilla-table th {
+        background-color: #111827;
+        color: #ffffff;
+        font-size: 12px;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .planilla-table th:first-child,
+      .planilla-table td:first-child {
+        width: 320px;
+        position: sticky;
+        left: 0;
+        background-color: #f3f4f6;
+        color: #111827 !important;
+        font-weight: bold;
+        text-align: left;
+        z-index: 20;
+        border-right: 1px solid #d1d5db;
+        padding-left: 10px;
+      }
+      .planilla-table th:first-child {
+        position: sticky;
+        left: 0;
+        top: 0;
+        background-color: #111827;
+        color: #ffffff !important;
+        z-index: 30;
+        border-right: 1px solid #d1d5db;
+      }
+      .planilla-table td:last-child {
+        width: 70px;
+        font-weight: bold;
+        background-color: #f3f4f6;
+        color: #111827;
+      }
+      .planilla-table th:last-child {
+        width: 70px;
+        font-weight: bold;
+        background-color: #111827;
+        color: #ffffff !important;
+        border-left: 1px solid #d1d5db;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .celda-turno {
+        background-color: #dcfce7 !important;
+        color: #166534 !important;
+        font-weight: bold;
+        font-size: 10px;
+        line-height: 1.2;
+      }
+      .celda-alerta {
+        background-color: #fee2e2 !important;
+        color: #991b1b !important;
+        font-weight: bold;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 20px 5%;
+        }
+        .titulo-marketing {
+          font-size: 2.2em;
+          border-right: 2px solid #111827;
+        }
+        h2.section-title,
+        h2.separador-seccion {
+          font-size: 1.6em;
+        }
+        .logo-corner {
+          height: 55px;
+          width: 55px;
+        }
+        .top-header-container {
+          align-items: center;
+        }
+
+        .pantalla-completa {
+          padding: 5px;
+        }
+        .cabecera-planilla {
+          flex-direction: column;
+          align-items: center;
+          gap: 10px;
+          padding-bottom: 10px;
+        }
+        .cabecera-titulos h1 {
+          font-size: 1.5em;
+          text-align: center;
+        }
+        .right-header-group {
+          width: 100%;
+          justify-content: center;
+        }
+        .btn-volver {
+          padding: 10px 15px;
+          font-size: 1em;
+        }
+
+        .planilla-table th:first-child,
+        .planilla-table td:first-child {
+          width: 130px !important;
+          font-size: 9px !important;
+          padding-left: 5px !important;
+        }
+        .planilla-table th,
+        .planilla-table td {
+          width: 45px !important;
+          padding: 4px 2px !important;
+        }
+      }
+    </style>
+  </head>
+  <body id="bodyTag">
+    <div class="container" id="panelPrincipal">
+      <div class="top-header-container">
+        <div class="title-container">
+          <h1 id="tituloMarketing" class="titulo-marketing cursor-blink"></h1>
+          <h2 class="section-title">GESTIÓN OPERATIVA DE TURNOS</h2>
+        </div>
+        <svg
+          class="logo-corner"
+          viewBox="0 0 100 100"
+          aria-label="CorpGuard Logo"
+        >
+          <path
+            d="M50 5 L90 20 V50 C90 75 72 90 50 95 C28 90 10 75 10 50 V20 Z"
+            fill="#111827"
+            stroke="#dc2626"
+            stroke-width="5"
+          />
+          <text
+            x="50"
+            y="60"
+            text-anchor="middle"
+            fill="#ffffff"
+            font-family="Montserrat, sans-serif"
+            font-weight="900"
+            font-size="32"
+          >
+            CG
+          </text>
+        </svg>
+      </div>
+
+      <div id="mensaje" class="status"></div>
+
+      <form id="turnoForm">
+        <div class="form-group">
+          <label for="empleado">1. Seleccionar Empleado (ID + Nombre):</label
+          ><select id="empleado" required>
+            <option value="">Cargando...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="objetivo">2. Objetivo Asignado:</label
+          ><select id="objetivo" required>
+            <option value="">Cargando...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fecha">3. Fecha del Turno:</label
+          ><input type="date" id="fecha" required />
+        </div>
+        <div class="form-group">
+          <label for="tipo_turno">4. Tipo de Turno:</label
+          ><select id="tipo_turno" required>
+            <option value="DIURNO">DIURNO</option>
+            <option value="NOCTURNO">NOCTURNO</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="horas">5. Horas Computadas:</label
+          ><input
+            type="number"
+            id="horas"
+            min="1"
+            max="24"
+            placeholder="Ej: 12"
+            required
+          />
+        </div>
+        <button type="submit" id="btnSubmit">
+          GUARDAR TURNO EN EL SISTEMA
+        </button>
+      </form>
+
+      <h2 class="separador-seccion">VER PLANILLA MENSUAL DE TURNOS</h2>
+      <form id="planillaForm">
+        <div class="form-group">
+          <label for="mes_planilla">Mes a graficar:</label
+          ><input type="month" id="mes_planilla" required />
+        </div>
+        <button
+          type="submit"
+          id="btnPlanilla"
+          class="btn-secundario"
+          style="background-color: #047857"
+        >
+          DIBUJAR PLANILLA COMPLETA
+        </button>
+      </form>
+
+      <h2 class="separador-seccion">BUSCAR HORAS TRABAJADAS POR EMPLEADO</h2>
+      <form id="reporteForm">
+        <div class="form-group">
+          <label for="empleado_reporte">Empleado a consultar:</label
+          ><select id="empleado_reporte" required>
+            <option value="">Cargando...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mes_reporte">Mes y Año:</label
+          ><input type="month" id="mes_reporte" required />
+        </div>
+        <button type="submit" id="btnReporte" class="btn-secundario">
+          GENERAR REPORTE DETALLADO
+        </button>
+      </form>
+      <div id="cajaReporte" class="reporte-box">
+        <div id="totalHoras" class="total-horas"></div>
+
+        <table id="tablaTurnos">
+          <thead>
+            <tr>
+              <th>Empleado</th>
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>Horas</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h2 class="separador-seccion">
+        GESTIÓN DE EMPLEADOS (ACTUALIZAR OBJETIVO BASE)
+      </h2>
+      <div class="admin-box">
+        <form id="actualizarEmpleadoForm">
+          <div class="form-group">
+            <label for="empleado_update">Empleado a modificar:</label>
+            <select id="empleado_update" required>
+              <option value="">Cargando...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="nuevo_objetivo_base">Nuevo Objetivo Base:</label>
+            <select id="nuevo_objetivo_base" required></select>
+          </div>
+          <button
+            type="submit"
+            id="btnUpdateEmpleado"
+            class="btn-secundario"
+            style="background-color: #d97706"
+          >
+            ACTUALIZAR OBJETIVO BASE
+          </button>
+        </form>
+      </div>
+
+      <h2 class="separador-seccion">ADMINISTRACIÓN DEL SISTEMA</h2>
+      <div class="admin-box">
+        <h3>+ Crear Nuevo Objetivo (Base)</h3>
+        <form id="nuevoObjetivoForm">
+          <div class="form-group">
+            <input
+              type="text"
+              id="nombre_nuevo_objetivo"
+              placeholder="Nombre del Objetivo (Ej: FACILITY ALPHA)"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <input
+              type="number"
+              id="horas_default_objetivo"
+              placeholder="Horas por defecto (Ej: 12)"
+              required
+            />
+          </div>
+          <button type="submit" id="btnNuevoObjetivo" class="btn-secundario">
+            GUARDAR OBJETIVO
+          </button>
+        </form>
+      </div>
+      <div class="admin-box" style="margin-bottom: 0">
+        <h3>+ Crear Nuevo Empleado</h3>
+        <form id="nuevoEmpleadoForm">
+          <div class="form-group">
+            <input
+              type="text"
+              id="nombre_nuevo_empleado"
+              placeholder="Apellido y Nombre del Empleado"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <select id="base_nuevo_empleado" required></select>
+          </div>
+          <button type="submit" id="btnNuevoEmpleado" class="btn-secundario">
+            GUARDAR EMPLEADO
+          </button>
+        </form>
+      </div>
+
+      <div class="footer-corporativo">
+        <p>© 2026 CORPGUARD ENTERPRISE — ROSTER MANAGEMENT SYSTEM</p>
+      </div>
+    </div>
+
+    <div id="vistaPlanillaCompleta" class="pantalla-completa">
+      <div class="cabecera-planilla">
+        <div class="cabecera-titulos">
+          <h1>PLANILLA OPERATIVA MENSUAL</h1>
+        </div>
+        <div class="right-header-group">
+          <button class="btn-volver" onclick="cerrarPlanilla()">
+            CERRAR Y VOLVER AL MENÚ
+          </button>
+        </div>
+      </div>
+      <div class="planilla-container" id="contenidoPlanillaTabla"></div>
+    </div>
+
+    <script>
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      const tituloTexto = "CORPGUARD ENTERPRISE";
+      const tituloElemento = document.getElementById("tituloMarketing");
+      let indexTypewriter = 0;
+
+      function ejecutarTypewriter() {
+        if (indexTypewriter < tituloTexto.length) {
+          tituloElemento.textContent += tituloTexto.charAt(indexTypewriter);
+          indexTypewriter++;
+          setTimeout(ejecutarTypewriter, 60);
+        } else {
+          setTimeout(() => {
+            tituloElemento.classList.remove("cursor-blink");
+            tituloElemento.style.borderRight = "none";
+          }, 3000);
+        }
+      }
+
+      window.addEventListener("load", () => {
+        ejecutarTypewriter();
+        document.getElementById("vistaPlanillaCompleta").style.display = "none";
+        document.getElementById("panelPrincipal").style.display = "block";
+        document.body.style.overflow = "auto";
+      });
+
+      let globalEmpleados = [];
+      let globalObjetivos = {};
+
+      async function apiFetch(url, options = {}) {
+        const defaultHeaders = {
+          "Content-Type": "application/json",
+        };
+        options.headers = { ...defaultHeaders, ...options.headers };
+        const response = await fetch(url, options);
+        if (!response.ok) {
+          const errData = await response.json();
+          throw new Error(errData.detail || "Error en el servidor");
+        }
+        return response.json();
+      }
+
+      async function inicializarPanel() {
+        try {
+          globalEmpleados = await apiFetch("/api/empleados/");
+          const selectsEmp = [
+            document.getElementById("empleado"),
+            document.getElementById("empleado_reporte"),
+            document.getElementById("empleado_update"),
+          ];
+          selectsEmp.forEach(
+            (sel) =>
+              (sel.innerHTML =
+                '<option value="">-- Elija un empleado --</option>'),
+          );
+          globalEmpleados.forEach((emp) => {
+            const opt = `<option value="${escapeHtml(emp.id)}">${escapeHtml(emp.id)} - ${escapeHtml(emp.nombre)} (Base: ${escapeHtml(emp.objetivo_fijo)})</option>`;
+            selectsEmp.forEach((sel) => (sel.innerHTML += opt));
+          });
+
+          const objetivos = await apiFetch("/api/objetivos/");
+          const selectsObj = [
+            document.getElementById("objetivo"),
+            document.getElementById("base_nuevo_empleado"),
+            document.getElementById("nuevo_objetivo_base"),
+          ];
+          selectsObj.forEach(
+            (sel) =>
+              (sel.innerHTML =
+                '<option value="">-- Elija un objetivo --</option>'),
+          );
+          objetivos.forEach((obj) => {
+            globalObjetivos[obj.id] = obj.nombre;
+            const opt = `<option value="${escapeHtml(obj.id)}">${escapeHtml(obj.nombre)}</option>`;
+            selectsObj.forEach((sel) => (sel.innerHTML += opt));
+          });
+
+          const hoy = new Date();
+          const mesActual = hoy.toISOString().slice(0, 7);
+          if (!document.getElementById("fecha").value) {
+            document.getElementById("fecha").valueAsDate = hoy;
+            document.getElementById("mes_reporte").value = mesActual;
+            document.getElementById("mes_planilla").value = mesActual;
+          }
+        } catch (error) {
+          mostrarMensaje("Fallo de conexión.", "error");
+        }
+      }
+
+      function mostrarMensaje(texto, tipo) {
+        const msgDiv = document.getElementById("mensaje");
+        msgDiv.textContent = texto;
+        msgDiv.className = `status ${tipo}`;
+        msgDiv.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(() => (msgDiv.style.display = "none"), 4000);
+      }
+
+      function abrirPlanilla() {
+        document.getElementById("panelPrincipal").style.display = "none";
+        document.getElementById("vistaPlanillaCompleta").style.display = "flex";
+        document.body.style.overflow = "hidden";
+      }
+
+      function cerrarPlanilla() {
+        document.getElementById("vistaPlanillaCompleta").style.display = "none";
+        document.getElementById("panelPrincipal").style.display = "block";
+        document.body.style.overflow = "auto";
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+
+      async function eliminarTurno(turnoId) {
+        if (
+          !confirm(
+            `¿Estás seguro de eliminar este turno? Esta acción no se puede deshacer.`,
+          )
+        )
+          return;
+        try {
+          await apiFetch(`/api/turnos/${encodeURIComponent(turnoId)}`, {
+            method: "DELETE",
+          });
+          mostrarMensaje("Turno eliminado correctamente.", "success");
+          document
+            .getElementById("reporteForm")
+            .dispatchEvent(new Event("submit"));
+        } catch (error) {
+          mostrarMensaje(`ERROR: ${error.message}`, "error");
+        }
+      }
+
+      document
+        .getElementById("turnoForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById("btnSubmit");
+          btn.disabled = true;
+          btn.textContent = "GUARDANDO...";
+          const payload = {
+            empleado_id: parseInt(document.getElementById("empleado").value),
+            objetivo_id: parseInt(document.getElementById("objetivo").value),
+            fecha: document.getElementById("fecha").value,
+            tipo_turno: document.getElementById("tipo_turno").value,
+            horas_computadas: parseInt(document.getElementById("horas").value),
+          };
+          try {
+            await apiFetch("/api/turnos/", {
+              method: "POST",
+              body: JSON.stringify(payload),
+            });
+            mostrarMensaje("¡TURNO GUARDADO!", "success");
+            document.getElementById("horas").value = "";
+          } catch (error) {
+            mostrarMensaje(`ERROR: ${error.message}`, "error");
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "GUARDAR TURNO EN EL SISTEMA";
+          }
+        });
+
+      document
+        .getElementById("planillaForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById("btnPlanilla");
+          btn.disabled = true;
+          btn.textContent = "CALCULANDO...";
+          const [year, month] = document
+            .getElementById("mes_planilla")
+            .value.split("-");
+          const diasDelMes = new Date(year, month, 0).getDate();
+
+          try {
+            const turnosMes = await apiFetch(
+              `/api/turnos/mensual/${year}/${parseInt(month)}`,
+            );
+            const mapaTurnos = {};
+            turnosMes.forEach((t) => {
+              const dia = parseInt(t.fecha.split("-")[2]);
+              if (!mapaTurnos[t.empleado_id]) mapaTurnos[t.empleado_id] = {};
+              mapaTurnos[t.empleado_id][dia] = {
+                objetivo: globalObjetivos[t.objetivo_id] || "N/A",
+                horas: t.horas_computadas,
+              };
+            });
+
+            let htmlTabla = `<table class="planilla-table"><thead><tr><th>N° | EMPLEADO</th>`;
+            for (let i = 1; i <= diasDelMes; i++) htmlTabla += `<th>${i}</th>`;
+            htmlTabla += `<th>TOTAL</th></tr></thead><tbody>`;
+
+            globalEmpleados.forEach((emp) => {
+              let horasTotalesEmpleado = 0;
+              htmlTabla += `<tr><td>${escapeHtml(emp.id)} - ${escapeHtml(emp.nombre)}</td>`;
+              for (let dia = 1; dia <= diasDelMes; dia++) {
+                const dataTurno = mapaTurnos[emp.id] && mapaTurnos[emp.id][dia];
+                if (dataTurno) {
+                  horasTotalesEmpleado += dataTurno.horas;
+                  htmlTabla += `<td class="celda-turno" title="${escapeHtml(dataTurno.horas)}hs">${escapeHtml(dataTurno.objetivo)}</td>`;
+                } else {
+                  htmlTabla += `<td></td>`;
+                }
+              }
+              const limiteRojo =
+                horasTotalesEmpleado >= 190 ? "celda-alerta" : "";
+              htmlTabla += `<td class="${limiteRojo}">${horasTotalesEmpleado} hs</td></tr>`;
+            });
+            htmlTabla += `</tbody></table>`;
+            document.getElementById("contenidoPlanillaTabla").innerHTML =
+              htmlTabla;
+            abrirPlanilla();
+          } catch (error) {
+            mostrarMensaje(`Error: ${error.message}`, "error");
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "DIBUJAR PLANILLA COMPLETA";
+          }
+        });
+
+      document
+        .getElementById("reporteForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const selectElement = document.getElementById("empleado_reporte");
+          const empId = selectElement.value;
+          const empNombreTexto =
+            selectElement.options[selectElement.selectedIndex].text;
+          const [year, month] = document
+            .getElementById("mes_reporte")
+            .value.split("-");
+          try {
+            const data = await apiFetch(
+              `/api/reporte/${encodeURIComponent(empId)}/${year}/${parseInt(month)}`,
+            );
+
+            document.querySelector("#tablaTurnos tbody").innerHTML =
+              data.desglose_turnos
+                .map(
+                  (t) =>
+                    `<tr>
+                        <td style="font-size: 0.9em;">${escapeHtml(empNombreTexto)}</td>
+                        <td>${escapeHtml(t.fecha)}</td>
+                        <td>${escapeHtml(t.tipo_turno)}</td>
+                        <td><strong>${escapeHtml(t.horas_computadas)}</strong></td>
+                        <td><button class="btn-peligro" style="padding: 8px; margin: 0; font-size: 0.9em; width: auto;" onclick="eliminarTurno(${Number(t.id)})">Borrar</button></td>
+                    </tr>`,
+                )
+                .join("");
+            document.getElementById("totalHoras").textContent =
+              `TOTAL ACUMULADO: ${data.total_horas_ejecutadas} HORAS`;
+            document.getElementById("cajaReporte").style.display = "block";
+          } catch (error) {
+            mostrarMensaje(`Error: ${error.message}`, "error");
+          }
+        });
+
+      document
+        .getElementById("actualizarEmpleadoForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById("btnUpdateEmpleado");
+          btn.disabled = true;
+          btn.textContent = "ACTUALIZANDO...";
+          const empId = document.getElementById("empleado_update").value;
+          const nuevoObjTexto = document.getElementById("nuevo_objetivo_base")
+            .options[
+            document.getElementById("nuevo_objetivo_base").selectedIndex
+          ].text;
+
+          try {
+            await apiFetch(`/api/empleados/${encodeURIComponent(empId)}`, {
+              method: "PUT",
+              body: JSON.stringify({ objetivo_fijo: nuevoObjTexto }),
+            });
+            mostrarMensaje(
+              "Objetivo base actualizado correctamente.",
+              "success",
+            );
+            await inicializarPanel();
+          } catch (error) {
+            mostrarMensaje(`ERROR: ${error.message}`, "error");
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "ACTUALIZAR OBJETIVO BASE";
+          }
+        });
+
+      document
+        .getElementById("nuevoObjetivoForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          await apiFetch("/api/objetivos/", {
+            method: "POST",
+            body: JSON.stringify({
+              nombre: document
+                .getElementById("nombre_nuevo_objetivo")
+                .value.toUpperCase(),
+              horas_default: parseInt(
+                document.getElementById("horas_default_objetivo").value,
+              ),
+            }),
+          });
+          document.getElementById("nuevoObjetivoForm").reset();
+          await inicializarPanel();
+        });
+
+      document
+        .getElementById("nuevoEmpleadoForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          await apiFetch("/api/empleados/", {
+            method: "POST",
+            body: JSON.stringify({
+              nombre: document
+                .getElementById("nombre_nuevo_empleado")
+                .value.toUpperCase(),
+              objetivo_fijo: document.getElementById("base_nuevo_empleado")
+                .value,
+            }),
+          });
+          document.getElementById("nuevoEmpleadoForm").reset();
+          await inicializarPanel();
+        });
+
+      inicializarPanel();
+    </script>
+  </body>
+</html>
